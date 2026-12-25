@@ -68,11 +68,11 @@ git -C [project path] log --oneline -5
 
 ## Step 3.5: Pull project issue tracker (Linear)
 
-Surface the *live* state of tracked work so pickup can propose what to do next -- not just restate the handoff. Skip silently if the project has no linked tracker.
+Surface the *live* state of tracked work so pickup can propose what to do next -- not just restate the handoff. Skip this step if the project has no linked tracker.
 
 **Resolve the Linear project** (first hit wins):
 1. A Linear reference in HANDOFF.md or the project's `CLAUDE.md` / `README` -- a `linear.app/<workspace>/project/<slug>` URL, a named project, or an issue-key prefix (e.g. `ABC-`).
-2. Otherwise, match the project / repo name against Linear projects (`list_projects` with `query=`).
+2. Otherwise, match the project / repo name against Linear projects (`list_projects` with `query=`). Use the match only if exactly one project matches; several matches count as no match.
 3. No reference, no match, or no Linear MCP connected -> note "No Linear project linked -- skipping worklist" and continue. Never block pickup on this.
 
 **Load the Linear MCP tools** if they are deferred in this environment (e.g. `ToolSearch` -> `select:mcp__linear__list_issues,mcp__linear__list_projects,mcp__linear__get_issue`, or a keyword search for "linear issues"). If no Linear MCP exists, skip gracefully.
@@ -116,10 +116,11 @@ Output a concise orientation block -- not a copy of HANDOFF.md, a **distillation
 (blocked: ABC-7 -- waiting on ABC-5)
 
 ### Recommended next pick
+[Omit this block too if no Linear project was linked.]
 [The single best item to start: the handoff's in-progress issue if any, else the highest-priority unblocked issue -- one line on why.]
 
 ### Ready
-Context loaded. Key files read. Git oriented. Issue tracker synced.
+Context loaded. Key files read. Git oriented. [Add "Issue tracker synced." only if Step 3.5 pulled issues.]
 To continue: [paste the resume prompt action, or say "start <issue-id>"]
 ```
 
